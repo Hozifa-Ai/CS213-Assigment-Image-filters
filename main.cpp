@@ -1,5 +1,7 @@
 #include <iostream>
 #include <string>
+#include <algorithm>
+#include <cmath>
 #include "Image_Class.h"
 using namespace std;
 void invertImage(Image &Img) {
@@ -11,6 +13,7 @@ void invertImage(Image &Img) {
         }
     }
 }
+
   void darkandlight(Image &Img , bool lighten) {
     for (int i = 0; i < Img.width; ++i) {
         for (int j = 0; j < Img.height; ++j) {
@@ -27,6 +30,7 @@ void invertImage(Image &Img) {
             }
     }
 }
+
 void applyFrameFilter(Image& img) {
     int minDimension = min(img.width, img.height);
     int borderSize = minDimension * 0.03;
@@ -135,10 +139,15 @@ int main() {
     int choice;
     cin >> choice;
 
-    switch (choice) {
+    switch (choice) {        
         case 3:
             invertImage(img);
             break;
+
+        case 4:
+             applyFrameFilter(img);
+            break;
+
         case 7: {
             cout << "Do you want to (1) Lighten or (2) Darken? ";
             int subChoice;
@@ -146,6 +155,10 @@ int main() {
             darkandlight(img, (subChoice == 1));
             break;
         }
+        case 8:
+        resizeFilter(img);
+            break;
+
         default:
             cout << "Invalid choice!\n";
             return 0;

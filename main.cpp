@@ -1,101 +1,35 @@
 #include <iostream>
 #include <string>
 #include "Image_Class.h"
-
 using namespace std;
+void invertImage(Image &Img) {
+    for (int i = 0; i < Img.width; ++i) {
+        for (int j = 0; j < Img.height; ++j) {
+            for (int c = 0; c < Img.channels; ++c) {
+            Img(i, j, c) = 255 - Img(i, j, c);
+            }
+        }
+    }
+}
+  void darkandlight(Image &Img , bool lighten) {
+    for (int i = 0; i < Img.width; ++i) {
+        for (int j = 0; j < Img.height; ++j) {
+            for (int c = 0; c < Img.channels; ++c) {
+                if (lighten){
+                    int val=Img(i,j,c)*1.5;
+                    if(val>255){val=255;}
+                        Img(i,j,c)=val;
+                    }
+                    else{
+                        Img(i,j,c)=Img(i,j,c)*0.5;
+                    }
+                }
+            }
+    }
+}
 
 void invertImage(Image &Img);
 void darkandlight(Image &Img, bool lighten);
-void applyFrameFilter(Image& img) {
-    int minDimension = min(img.width, img.height);
-    int borderSize = minDimension * 0.03;
-    if (borderSize < 6) borderSize = 6;
-    
-    int lineWidth = max(2, borderSize / 2);
-    int lineGap = max(2, borderSize / 2);
-
-    int frameType;
-    cout<<"select frame style: "<<endl;
-    cout<<"1. Simple Frame"<<endl;
-    cout<<"2. Fancy Frame"<<endl;
-    cout<<"Enter choice (1-2): ";
-    cin>>frameType;
-
-    int frameColour;
-    cout<<"select frame colour: "<<endl;
-    cout<<"1. red\n2. green\n3. blue\n4. black\n5. white\n";
-    cout<<"Enter choice (1-5): ";
-    cin>>frameColour;
-
-    unsigned char r = 0, g = 0, b = 255;
-    if (frameColour == 1) { r = 255; g = 0; b = 0; }
-    else if (frameColour == 2) { r = 0; g = 255; b = 0; }
-    else if (frameColour == 3) { r = 0; g = 0; b = 255; } 
-    else if (frameColour == 4) { r = 0; g = 0; b = 0; }
-    else if (frameColour == 5) { r = 255; g = 255; b = 255; }
-
-    for (int i = 0; i < img.width; i++) {
-        for(int j = 0; j < img.height; j++) {
-               
-            if (frameType == 1) {
-
-                if (i < borderSize || i  >= img.width - borderSize || j < borderSize || j >= img.height - borderSize) {
-                    img(i,j,0) = r;
-                    img(i,j,1) = g;
-                    img(i,j,2) = b;
-                }
-            }
-            else if (frameType == 2){
-                int distI = min(i, img.width - 1 - i);
-                int distJ = min(j, img.height - 1 - j);
-                int dist = min(distI, distJ);
-
-                if (dist < borderSize) {
-                    img(i,j,0) = r;
-                    img(i,j,1) = g;
-                    img(i,j,2) = b;
-                }
-                else if (dist >= borderSize + lineGap && dist < borderSize + lineGap + lineWidth) {
-                    img(i,j,0) = 255;
-                    img(i,j,1) = 255;
-                    img(i,j,2) = 255;
-                }
-            }
-        }
-    }
-}
-
-
-
-
-void resizeFilter(Image& img) {
-    int newWidth, newHeight;
-    while(true) {
-        cout<<"Enter new dimensions: ";
-        cin>>newWidth>>newHeight;
-        if (newWidth > 0 && newHeight > 0) break;
-        else cout<<"Error: try again."<<endl;
-    }
-    Image resizedImg(newWidth, newHeight);
-    
-    double ratioI = (img.width / (newWidth * 1.0));
-    double ratioJ = (img.height / (newHeight * 1.0));
-    
-    for(int i = 0; i < newWidth; i++) {
-        for(int j = 0; j < newHeight; j++) {
-            int oldI = i * ratioI;
-            int oldJ = j * ratioJ;
-            if (oldI > (img.width - 1)) oldI = img.width - 1;
-            if (oldJ > (img.height - 1)) oldJ = img.height - 1;
-            for(int k = 0; k < 3; k++) {
-                resizedImg (i,j,k) = img(oldI,oldJ,k);
-            }
-        }
-    }
-    img = resizedImg;
-}
-
-
 
 int main() {
     string filename;
@@ -106,9 +40,7 @@ int main() {
 
     cout << "\nChoose a filter:\n";
     cout << "3. Invert Image\n";
-    cout << "4. Adding a Frame to the Picture\n";
     cout << "7. Darken / Lighten Image\n";
-    cout << "8. Resizing Images\n";
     cout << "Enter choice: ";
 
     int choice;
@@ -118,9 +50,6 @@ int main() {
         case 3:
             invertImage(img);
             break;
-        case 4:
-            applyFrameFilter(img);
-            break;
         case 7: {
             cout << "Do you want to (1) Lighten or (2) Darken? ";
             int subChoice;
@@ -128,9 +57,6 @@ int main() {
             darkandlight(img, (subChoice == 1));
             break;
         }
-        case 8:
-            resizeFilter(img);
-            break;
         default:
             cout << "Invalid choice!\n";
             return 0;

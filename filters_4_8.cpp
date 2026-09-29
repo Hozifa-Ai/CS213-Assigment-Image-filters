@@ -1,3 +1,6 @@
+#include "Image_Class.h"
+# include <iostream>
+using namespace std;
 void applyFrameFilter(Image& img) {
     int minDimension = min(img.width, img.height);
     int borderSize = minDimension * 0.03;

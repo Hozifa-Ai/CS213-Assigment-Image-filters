@@ -4,6 +4,31 @@
 #include <cmath>
 #include "Image_Class.h"
 using namespace std;
+void applyBlackAndWhite(Image& image)
+{
+    for (int x = 0; x < image.width; ++x)
+    {
+        for (int y = 0; y < image.height; ++y)
+        {
+            unsigned int avg = 0;
+
+            for (int c = 0; c < image.channels; ++c)
+            {
+                avg += image(x, y, c);
+            }
+
+            avg /= image.channels;
+
+            unsigned char bwValue = (avg >= 128) ? 255 : 0;
+
+            for (int c = 0; c < image.channels; ++c)
+            {
+                image(x, y, c) = bwValue;
+            }
+        }
+    }
+}
+
 void invertImage(Image &Img) {
     for (int i = 0; i < Img.width; ++i) {
         for (int j = 0; j < Img.height; ++j) {
@@ -29,6 +54,67 @@ void invertImage(Image &Img) {
                 }
             }
     }
+}
+Image rotateImage(const Image& image, int degree)
+{
+    if (degree == 90)
+    {
+        Image rotated(image.height, image.width);
+
+        for (int x = 0; x < image.width; ++x)
+        {
+            for (int y = 0; y < image.height; ++y)
+            {
+                for (int c = 0; c < image.channels; ++c)
+                {
+                    rotated(image.height - 1 - y, x, c)
+                        = image(x, y, c);
+                }
+            }
+        }
+
+        return rotated;
+    }
+    else if (degree == 180)
+    {
+        Image rotated(image.width, image.height);
+
+        for (int x = 0; x < image.width; ++x)
+        {
+            for (int y = 0; y < image.height; ++y)
+            {
+                for (int c = 0; c < image.channels; ++c)
+                {
+                    rotated(image.width - 1 - x,
+                            image.height - 1 - y,
+                            c)
+                        = image(x, y, c);
+                }
+            }
+        }
+
+        return rotated;
+    }
+    else if (degree == 270)
+    {
+        Image rotated(image.height, image.width);
+
+        for (int x = 0; x < image.width; ++x)
+        {
+            for (int y = 0; y < image.height; ++y)
+            {
+                for (int c = 0; c < image.channels; ++c)
+                {
+                    rotated(y, image.width - 1 - x, c)
+                        = image(x, y, c);
+                }
+            }
+        }
+
+        return rotated;
+    }
+
+    return image;
 }
 
 void applyFrameFilter(Image& img) {
@@ -130,8 +216,10 @@ int main() {
     Image img(filename);
 
     cout << "\nChoose a filter:\n";
+    cout << "2. Black and White\n";
     cout << "3. Invert Image\n";
     cout<<"4. Adding a Frame to the Picture\n";
+    cout << "6. Rotate Image\n";
     cout << "7. Darken / Lighten Image\n";
     cout<<"8.Resizing Images\n";
     cout << "Enter choice: ";
@@ -139,7 +227,11 @@ int main() {
     int choice;
     cin >> choice;
 
-    switch (choice) {        
+    switch (choice) {  
+        case 2:
+    applyBlackAndWhite(img);
+    break;
+        
         case 3:
             invertImage(img);
             break;
@@ -147,7 +239,25 @@ int main() {
         case 4:
              applyFrameFilter(img);
             break;
+        case 6: {
+    int degree;
 
+    cout << "Enter rotation degree (90, 180, or 270): ";
+    cin >> degree;
+
+    if (degree == 90 || degree == 180 || degree == 270)
+    {
+        img = rotateImage(img, degree);
+    }
+    else
+    {
+        cout << "Invalid rotation degree!\n";
+        return 0;
+    }
+
+    break;
+}
+        
         case 7: {
             cout << "Do you want to (1) Lighten or (2) Darken? ";
             int subChoice;

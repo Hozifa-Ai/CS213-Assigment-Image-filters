@@ -355,116 +355,208 @@ void resizeFilter(Image& img)
 // ==================== Main ====================
 int main()
 {
+    Image img;
     string filename;
+    bool imageHasUnsavedChanges = false;
 
-    cout << "Enter image filename: ";
-    cin >> filename;
+    while(true) {
 
-    Image img(filename);
+        cout << "Enter image filename: ";
+        cin >> filename;
 
-    cout << "\nChoose a filter:\n";
-    cout << "1. Grayscale Conversion\n";
-    cout << "2. Black and White\n";
-    cout << "3. Invert Image\n";
-    cout << "4. Adding a Frame to the Picture\n";
-    cout << "5. Flip Image\n";
-    cout << "6. Rotate Image\n";
-    cout << "7. Darken / Lighten Image\n";
-    cout << "8. Resizing Images\n";
-    cout << "Enter choice: ";
-
-    int choice;
-    cin >> choice;
-
-    switch (choice)
-    {
-        case 1:
-            applyGrayscale(img);
+        if (img.loadNewImage(filename)) {
+            cout << "Image loaded successfully!"<<endl;
             break;
-
-        case 2:
-            applyBlackAndWhite(img);
-            break;
-
-        case 3:
-            invertImage(img);
-            break;
-
-        case 4:
-            applyFrameFilter(img);
-            break;
-
-        case 5:
-        {
-            int type;
-
-            cout << "1. Horizontal Flip\n";
-            cout << "2. Vertical Flip\n";
-            cout << "Choose flip type: ";
-            cin >> type;
-
-            if (type == 1 || type == 2)
-            {
-                flipImage(img, type);
             }
-            else
-            {
-                cout << "Invalid flip type!\n";
-                return 0;
+            else {
+                cout << "Error: Could not open image, please check the name and try again.\n";
             }
-
-            break;
-        }
-
-        case 6:
-        {
-            int degree;
-
-            cout << "Enter rotation degree (90, 180, or 270): ";
-            cin >> degree;
-
-            if (degree == 90 || degree == 180 || degree == 270)
-            {
-                img = rotateImage(img, degree);
-            }
-            else
-            {
-                cout << "Invalid rotation degree!\n";
-                return 0;
-            }
-
-            break;
-        }
-
-        case 7:
-        {
-            cout << "Do you want to (1) Lighten or (2) Darken? ";
-
-            int subChoice;
-            cin >> subChoice;
-
-            darkandlight(img, (subChoice == 1));
-
-            break;
-        }
-
-        case 8:
-            resizeFilter(img);
-            break;
-
-        default:
-            cout << "Invalid choice!\n";
-            return 0;
+        
     }
 
-    string outputName;
+    while(true) {
 
-    cout << "Enter output image filename: ";
-    cin >> outputName;
+        
+        cout << "\nMenu:\n";
+        cout << "1. Load New Image\n";
+        cout << "2. Grayscale Conversion\n";
+        cout << "3. Black and White\n";
+        cout << "4. Invert Image\n";
+        cout << "5. Adding a Frame to the Picture\n";
+        cout << "6. Flip Image\n";
+        cout << "7. Rotate Image\n";
+        cout << "8. Darken / Lighten Image\n";
+        cout << "9. Resizing Images\n";
+        cout << "10. Save the Image\n";
+        cout << "11. Exit\n";
+        cout << "Enter choice: ";
 
-    img.saveImage(outputName);
+        int choice;
+        cin >> choice;
 
-    cout << "Saved successfully!\n";
+        switch (choice)
+        {
+            case 1:
+            { 
+                if (imageHasUnsavedChanges) {
+                    char answer;
+                    cout << "You have unsaved changes. Save now? (y/n): ";
+                    cin >> answer;
+                    if (answer == 'Y' || answer == 'y') {
+                        string outputName;
+
+                        cout << "Enter output image filename: ";
+                        cin >> outputName;
+                        img.saveImage(outputName);
+
+                        cout << "Saved successfully!\n";
+
+                        imageHasUnsavedChanges = false;
+                    }
+
+                }
+                while(true) {
+
+                
+                    cout << "Enter image filename: ";
+                    cin >> filename;
+
+                    if (img.loadNewImage(filename)) {
+                        cout<<"Image loaded successfully!"<<endl;
+                        break;
+                    }
+                    else {
+                        cout<<"Error: Could not open image, please check the name and try again.\n";
+                        
+                    }
+                }
+
+                break;
+            }
+
+            case 2:
+                applyGrayscale(img);
+                imageHasUnsavedChanges = true;
+                break;
+
+            case 3:
+                applyBlackAndWhite(img);
+                imageHasUnsavedChanges = true;
+                break;
+
+            case 4:
+                invertImage(img);
+                imageHasUnsavedChanges = true;
+                break;
+
+            case 5:
+                applyFrameFilter(img);
+                imageHasUnsavedChanges = true;
+                break;
+
+            case 6:
+            {
+                int type;
+
+                cout << "1. Horizontal Flip\n";
+                cout << "2. Vertical Flip\n";
+                cout << "Choose flip type: ";
+                cin >> type;
+
+                if (type == 1 || type == 2)
+                {
+                    flipImage(img, type);
+                }
+                else
+                {
+                    cout << "Invalid flip type!\n";
+                    break;
+                }
+                imageHasUnsavedChanges = true;
+                break;
+
+            }
+
+            case 7:
+            {
+                int degree;
+
+                cout << "Enter rotation degree (90, 180, or 270): ";
+                cin >> degree;
+
+                if (degree == 90 || degree == 180 || degree == 270)
+                {
+                    img = rotateImage(img, degree);
+                }
+                else
+                {
+                    cout << "Invalid rotation degree!\n";
+                    break;
+                }
+                imageHasUnsavedChanges = true;
+                break;
+
+            }
+
+            case 8:
+            {
+                cout << "Do you want to (1) Lighten or (2) Darken? ";
+
+                int subChoice;
+                cin >> subChoice;
+
+                darkandlight(img, (subChoice == 1));
+                imageHasUnsavedChanges = true;
+                break;
+
+            }
+
+            case 9:
+                resizeFilter(img);
+                imageHasUnsavedChanges = true;
+                break;
+
+            case 10:
+            {
+                string outputName;
+
+                cout << "Enter output image filename: ";
+                cin >> outputName;
+                img.saveImage(outputName);
+
+                cout << "Saved successfully!\n";
+                break;
+            }   
+
+            case 11:
+            {
+                if (imageHasUnsavedChanges) {
+                    char answer;
+                    cout << "You have unsaved changes. Save now? (y/n): ";
+                    cin >> answer;
+                    if (answer == 'Y' || answer == 'y') {
+                        string outputName;
+
+                        cout << "Enter output image filename: ";
+                        cin >> outputName;
+                        img.saveImage(outputName);
+
+                        cout << "Saved successfully!\n";
+                        imageHasUnsavedChanges = false;
+                       
+                    }  
+                }
+
+                return 0;
+            }
+
+            default:
+                cout << "Invalid choice!\n";
+                break;
+        
+        }
+    }
+   
 
     return 0;
 }

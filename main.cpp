@@ -352,6 +352,32 @@ void resizeFilter(Image& img)
 }
 
 
+
+//=====================filter 11==========================
+void cropImage(Image &Img){
+    int START_X, START_Y, W, H;
+    cout << "ENTER START_X, START_Y, WIDTH, HEIGHT: ";
+    cin >> START_X >> START_Y >> W >> H;
+      
+   if(START_X < 0 || START_Y < 0 || W <= 0 || H <= 0 || START_X + W > Img.width || START_Y + H > Img.height){
+    cout<<"Invalid dimension";
+    return;
+   }
+
+   Image croppedImage(W, H);
+
+   for(int i = 0; i < W; ++i){
+    for(int j=0;j<H;++j){
+    for(int c=0;c<Img.channels;++c){
+       croppedImage(i,j,c)=Img(START_X+i,START_Y+j,c);
+    }
+   }
+}
+Img = croppedImage;
+
+}
+
+
 // ==================== Main ====================
 int main()
 {
@@ -387,6 +413,7 @@ int main()
         cout << "7. Rotate Image\n";
         cout << "8. Darken / Lighten Image\n";
         cout << "9. Resizing Images\n";
+        cout << "14. Crop Image\n";
         cout << "10. Save the Image\n";
         cout << "11. Exit\n";
         cout << "Enter choice: ";
@@ -513,6 +540,11 @@ int main()
 
             case 9:
                 resizeFilter(img);
+                imageHasUnsavedChanges = true;
+                break;
+
+            case 14:
+                cropImage(img);
                 imageHasUnsavedChanges = true;
                 break;
 

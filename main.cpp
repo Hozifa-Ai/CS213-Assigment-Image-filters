@@ -378,6 +378,21 @@ Img = croppedImage;
 }
 
 
+// ==================== filter 15 ====================
+ void arg (Image &Img2){
+        for (int i = 0; i < Img2.width;++i) {
+        for (int j = 0; j < Img2.height; ++j){
+
+            Img2(i, j, 0)=min(255, (int)(Img2(i, j, 0)*1.5));
+            Img2(i, j, 1)=min(255, (int)(Img2(i, j, 1)*0.5));
+            Img2(i, j, 2)=min(255, (int)(Img2(i, j, 2)*1.5));
+        }}}
+
+
+
+
+
+
 // ==================== Main ====================
 int main()
 {
@@ -414,6 +429,7 @@ int main()
         cout << "8. Darken / Lighten Image\n";
         cout << "9. Resizing Images\n";
         cout << "14. Crop Image\n";
+        cout << "18.purple filter\n";
         cout << "10. Save the Image\n";
         cout << "11. Exit\n";
         cout << "Enter choice: ";
@@ -543,11 +559,7 @@ int main()
                 imageHasUnsavedChanges = true;
                 break;
 
-            case 14:
-                cropImage(img);
-                imageHasUnsavedChanges = true;
-                break;
-
+           
             case 10:
             {
                 string outputName;
@@ -581,7 +593,18 @@ int main()
 
                 return 0;
             }
+             case 14:
+             {
+                cropImage(img);
+                imageHasUnsavedChanges = true;
+                break;}
 
+            case 18:{
+                
+                arg(img);
+                imageHasUnsavedChanges = true;
+                break;
+            }
             default:
                 cout << "Invalid choice!\n";
                 break;

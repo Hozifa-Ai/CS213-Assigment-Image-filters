@@ -646,6 +646,7 @@ int main()
             img.saveImage(outputName);
  
            cout << "Saved successfully!\n";
+           imageHasUnsavedChanges = false;
            break;
       }
 

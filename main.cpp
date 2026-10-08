@@ -352,6 +352,56 @@ void resizeFilter(Image& img)
 }
 
 
+// ==================== Filter 10: Detect Image Edges ====================
+void detectEdges(Image& image)
+{
+    Image gray = image;
+    for (int x = 0; x < gray.width; ++x)
+    {
+        for (int y = 0; y < gray.height; ++y)
+        {
+            unsigned int avg = 0;
+            for (int c = 0; c < gray.channels; ++c)
+            {
+                avg += gray(x, y, c);
+            }
+            avg /= gray.channels;
+
+            for (int c = 0; c < gray.channels; ++c)
+            {
+                gray(x, y, c) = static_cast<unsigned char>(avg);
+            }
+        }
+    }
+
+    int threshold = 40;
+    for (int x = 0; x < image.width; ++x)
+    {
+        for (int y = 0; y < image.height; ++y)
+        {
+            int diffX = 0;
+            int diffY = 0;
+
+            if (x < image.width - 1)
+            {
+                diffX = abs(gray(x, y, 0) - gray(x + 1, y, 0));
+            }
+            if (y < image.height - 1)
+            {
+                diffY = abs(gray(x, y, 0) - gray(x, y + 1, 0));
+            }
+
+            int gradient = diffX + diffY;
+
+            unsigned char pixelVal = (gradient > threshold) ? 0 : 255;
+
+            for (int c = 0; c < image.channels; ++c)
+            {
+                image(x, y, c) = pixelVal;
+            }
+        }
+    }
+}
 
 //=====================filter 11==========================
 void cropImage(Image &Img){
@@ -377,6 +427,23 @@ Img = croppedImage;
 
 }
 
+// ==================== Filter 14: TV Screen Effect ====================
+void applyTVEffect(Image& image)
+{
+    for (int y = 0; y < image.height; ++y)
+    {
+        if (y % 3 == 0)
+        {
+            for (int x = 0; x < image.width; ++x)
+            {
+                for (int c = 0; c < image.channels; ++c)
+                {
+                    image(x, y, c) = static_cast<unsigned char>(image(x, y, c) * 0.5);
+                }
+            }
+        }
+    }
+}
 
 // ==================== filter 15 ====================
  void arg (Image &Img2){
@@ -428,6 +495,8 @@ int main()
         cout << "7. Rotate Image\n";
         cout << "8. Darken / Lighten Image\n";
         cout << "9. Resizing Images\n";
+        cout << "12. Detect Image Edges\n";
+        cout << "13. TV Screen Effect\n";
         cout << "14. Crop Image\n";
         cout << "18.purple filter\n";
         cout << "10. Save the Image\n";
@@ -553,24 +622,32 @@ int main()
                 break;
 
             }
-
             case 9:
-                resizeFilter(img);
-                imageHasUnsavedChanges = true;
-                break;
+             resizeFilter(img);
+             imageHasUnsavedChanges = true;
+             break;
 
-           
+            case 13:
+             applyTVEffect(img);
+             imageHasUnsavedChanges = true;
+             break;
+
+            case 12:
+              detectEdges(img);
+              imageHasUnsavedChanges = true;
+              break; 
+
             case 10:
-            {
-                string outputName;
-
-                cout << "Enter output image filename: ";
-                cin >> outputName;
-                img.saveImage(outputName);
-
-                cout << "Saved successfully!\n";
-                break;
-            }   
+           {
+           string outputName;
+   
+             cout << "Enter output image filename: ";
+            cin >> outputName;
+            img.saveImage(outputName);
+ 
+           cout << "Saved successfully!\n";
+           break;
+      }
 
             case 11:
             {
@@ -593,6 +670,7 @@ int main()
 
                 return 0;
             }
+            
              case 14:
              {
                 cropImage(img);

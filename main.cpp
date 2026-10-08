@@ -351,6 +351,82 @@ void resizeFilter(Image& img)
     img = resizedImg;
 }
 
+// ===============Helper function for Filter 9 (Merge Images)===================
+Image resizeImage(const Image& src, int newWidth, int newHeight)
+{
+Image resizedImg(newWidth, newHeight);
+
+double ratioI = src.width / (newWidth * 1.0);  
+double ratioJ = src.height / (newHeight * 1.0);  
+
+for (int i = 0; i < newWidth; i++)  
+{  
+    for (int j = 0; j < newHeight; j++)  
+    {  
+        int oldI = i * ratioI;  
+        int oldJ = j * ratioJ;  
+
+        if (oldI > src.width - 1)  
+            oldI = src.width - 1;  
+
+        if (oldJ > src.height - 1)  
+            oldJ = src.height - 1;  
+
+        for (int k = 0; k < src.channels; k++)  
+        {  
+            resizedImg(i, j, k) = src(oldI, oldJ, k);  
+        }  
+    }  
+}  
+
+return resizedImg;
+
+}
+
+// ==================== Filter 9: Merge Images ====================
+Image mergeImages(const Image& img1, const Image& img2, int mode)
+{
+    if (mode == 1) // Option 1: Resize to max dimensions and merge
+    {
+        int maxW = max(img1.width, img2.width);
+        int maxH = max(img1.height, img2.height);
+
+        Image resized1 = resizeImage(img1, maxW, maxH);
+        Image resized2 = resizeImage(img2, maxW, maxH);
+        Image merged(maxW, maxH);
+
+        for (int x = 0; x < maxW; ++x)
+        {
+            for (int y = 0; y < maxH; ++y)
+            {
+                for (int c = 0; c < merged.channels; ++c)
+                {
+                    merged(x, y, c) = (resized1(x, y, c) + resized2(x, y, c)) / 2;
+                }
+            }
+        }
+        return merged;
+    }
+    else // Option 2: Merge common overlapping area (min dimensions)
+    {
+        int minW = min(img1.width, img2.width);
+        int minH = min(img1.height, img2.height);
+
+        Image merged(minW, minH);
+
+        for (int x = 0; x < minW; ++x)
+        {
+            for (int y = 0; y < minH; ++y)
+            {
+                for (int c = 0; c < merged.channels; ++c)
+                {
+                    merged(x, y, c) = (img1(x, y, c) + img2(x, y, c)) / 2;
+                }
+            }
+        }
+        return merged;
+    }
+}
 
 // ==================== Filter 10: Detect Image Edges ====================
 void detectEdges(Image& image)
@@ -427,6 +503,24 @@ Img = croppedImage;
 
 }
 
+// ==================== Filter 13: Natural Sunlight Effect ====================
+void applySunlight(Image& image)
+{
+    for (int x = 0; x < image.width; ++x)
+    {
+        for (int y = 0; y < image.height; ++y)
+        {
+            int r = static_cast<int>(image(x, y, 0) * 1.25);
+            int g = static_cast<int>(image(x, y, 1) * 1.10);
+            int b = static_cast<int>(image(x, y, 2) * 0.85);
+
+            image(x, y, 0) = min(255, r);
+            image(x, y, 1) = min(255, g);
+            image(x, y, 2) = max(0, b);
+        }
+    }
+}
+
 // ==================== Filter 14: TV Screen Effect ====================
 void applyTVEffect(Image& image)
 {
@@ -498,6 +592,8 @@ int main()
         cout << "12. Detect Image Edges\n";
         cout << "13. TV Screen Effect\n";
         cout << "14. Crop Image\n";
+        cout << "15. Merge Images\n";
+        cout << "16. Sunlight Correction\n";
         cout << "18.purple filter\n";
         cout << "10. Save the Image\n";
         cout << "11. Exit\n";
@@ -677,6 +773,39 @@ int main()
                 cropImage(img);
                 imageHasUnsavedChanges = true;
                 break;}
+            case 15:
+{
+    Image secondImage;
+    string secondFilename;
+    int mode;
+
+    cout << "Enter second image filename: ";
+    cin >> secondFilename;
+
+    secondImage = Image(secondFilename);
+
+    cout << "Choose merge mode (1 or 2): ";
+    cin >> mode;
+
+    if (mode == 1 || mode == 2)
+    {
+        img = mergeImages(img, secondImage, mode);
+        imageHasUnsavedChanges = true;
+    }
+    else
+    {
+        cout << "Invalid merge mode!\n";
+    }
+
+    break;
+}
+            case 16:
+{
+    applySunlight(img);
+    imageHasUnsavedChanges = true;
+    break;
+}
+            
 
             case 18:{
                 

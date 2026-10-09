@@ -7,7 +7,7 @@
 using namespace std;
 
 // ==================== Filter 1: Grayscale ====================
-void applyGrayscale(Image& image)
+void applyGrayscale(Image &image)
 {
     for (int x = 0; x < image.width; ++x)
     {
@@ -30,9 +30,8 @@ void applyGrayscale(Image& image)
     }
 }
 
-
 // ==================== Filter 2: Black and White ====================
-void applyBlackAndWhite(Image& image)
+void applyBlackAndWhite(Image &image)
 {
     for (int x = 0; x < image.width; ++x)
     {
@@ -57,9 +56,8 @@ void applyBlackAndWhite(Image& image)
     }
 }
 
-
 // ==================== Filter 3: Invert ====================
-void invertImage(Image& Img)
+void invertImage(Image &Img)
 {
     for (int i = 0; i < Img.width; ++i)
     {
@@ -73,9 +71,8 @@ void invertImage(Image& Img)
     }
 }
 
-
 // ==================== Filter 4: Frame ====================
-void applyFrameFilter(Image& img)
+void applyFrameFilter(Image &img)
 {
     int minDimension = min(img.width, img.height);
 
@@ -175,9 +172,8 @@ void applyFrameFilter(Image& img)
     }
 }
 
-
 // ==================== Filter 5: Flip ====================
-void flipImage(Image& image, int mode)
+void flipImage(Image &image, int mode)
 {
     // Horizontal Flip
     if (mode == 1)
@@ -212,9 +208,8 @@ void flipImage(Image& image, int mode)
     }
 }
 
-
 // ==================== Filter 6: Rotate ====================
-Image rotateImage(const Image& image, int degree)
+Image rotateImage(const Image &image, int degree)
 {
     if (degree == 90)
     {
@@ -226,8 +221,7 @@ Image rotateImage(const Image& image, int degree)
             {
                 for (int c = 0; c < image.channels; ++c)
                 {
-                    rotated(image.height - 1 - y, x, c)
-                        = image(x, y, c);
+                    rotated(image.height - 1 - y, x, c) = image(x, y, c);
                 }
             }
         }
@@ -247,8 +241,7 @@ Image rotateImage(const Image& image, int degree)
                 {
                     rotated(image.width - 1 - x,
                             image.height - 1 - y,
-                            c)
-                        = image(x, y, c);
+                            c) = image(x, y, c);
                 }
             }
         }
@@ -266,8 +259,7 @@ Image rotateImage(const Image& image, int degree)
             {
                 for (int c = 0; c < image.channels; ++c)
                 {
-                    rotated(y, image.width - 1 - x, c)
-                        = image(x, y, c);
+                    rotated(y, image.width - 1 - x, c) = image(x, y, c);
                 }
             }
         }
@@ -278,9 +270,8 @@ Image rotateImage(const Image& image, int degree)
     return image;
 }
 
-
 // ==================== Filter 7: Darken / Lighten ====================
-void darkandlight(Image& Img, bool lighten)
+void darkandlight(Image &Img, bool lighten)
 {
     for (int i = 0; i < Img.width; ++i)
     {
@@ -306,9 +297,8 @@ void darkandlight(Image& Img, bool lighten)
     }
 }
 
-
 // ==================== Filter 8: Resize ====================
-void resizeFilter(Image& img)
+void resizeFilter(Image &img)
 {
     int newWidth, newHeight;
 
@@ -352,39 +342,38 @@ void resizeFilter(Image& img)
 }
 
 // ===============Helper function for Filter 9 (Merge Images)===================
-Image resizeImage(const Image& src, int newWidth, int newHeight)
+Image resizeImage(const Image &src, int newWidth, int newHeight)
 {
-Image resizedImg(newWidth, newHeight);
+    Image resizedImg(newWidth, newHeight);
 
-double ratioI = src.width / (newWidth * 1.0);  
-double ratioJ = src.height / (newHeight * 1.0);  
+    double ratioI = src.width / (newWidth * 1.0);
+    double ratioJ = src.height / (newHeight * 1.0);
 
-for (int i = 0; i < newWidth; i++)  
-{  
-    for (int j = 0; j < newHeight; j++)  
-    {  
-        int oldI = i * ratioI;  
-        int oldJ = j * ratioJ;  
+    for (int i = 0; i < newWidth; i++)
+    {
+        for (int j = 0; j < newHeight; j++)
+        {
+            int oldI = i * ratioI;
+            int oldJ = j * ratioJ;
 
-        if (oldI > src.width - 1)  
-            oldI = src.width - 1;  
+            if (oldI > src.width - 1)
+                oldI = src.width - 1;
 
-        if (oldJ > src.height - 1)  
-            oldJ = src.height - 1;  
+            if (oldJ > src.height - 1)
+                oldJ = src.height - 1;
 
-        for (int k = 0; k < src.channels; k++)  
-        {  
-            resizedImg(i, j, k) = src(oldI, oldJ, k);  
-        }  
-    }  
-}  
+            for (int k = 0; k < src.channels; k++)
+            {
+                resizedImg(i, j, k) = src(oldI, oldJ, k);
+            }
+        }
+    }
 
-return resizedImg;
-
+    return resizedImg;
 }
 
 // ==================== Filter 9: Merge Images ====================
-Image mergeImages(const Image& img1, const Image& img2, int mode)
+Image mergeImages(const Image &img1, const Image &img2, int mode)
 {
     if (mode == 1) // Option 1: Resize to max dimensions and merge
     {
@@ -429,7 +418,7 @@ Image mergeImages(const Image& img1, const Image& img2, int mode)
 }
 
 // ==================== Filter 10: Detect Image Edges ====================
-void detectEdges(Image& image)
+void detectEdges(Image &image)
 {
     Image gray = image;
     for (int x = 0; x < gray.width; ++x)
@@ -480,31 +469,132 @@ void detectEdges(Image& image)
 }
 
 //=====================filter 11==========================
-void cropImage(Image &Img){
+void cropImage(Image &Img)
+{
     int START_X, START_Y, W, H;
     cout << "ENTER START_X, START_Y, WIDTH, HEIGHT: ";
     cin >> START_X >> START_Y >> W >> H;
-      
-   if(START_X < 0 || START_Y < 0 || W <= 0 || H <= 0 || START_X + W > Img.width || START_Y + H > Img.height){
-    cout<<"Invalid dimension";
-    return;
-   }
 
-   Image croppedImage(W, H);
-
-   for(int i = 0; i < W; ++i){
-    for(int j=0;j<H;++j){
-    for(int c=0;c<Img.channels;++c){
-       croppedImage(i,j,c)=Img(START_X+i,START_Y+j,c);
+    if (START_X < 0 || START_Y < 0 || W <= 0 || H <= 0 || START_X + W > Img.width || START_Y + H > Img.height)
+    {
+        cout << "Invalid dimension";
+        return;
     }
-   }
-}
-Img = croppedImage;
 
+    Image croppedImage(W, H);
+
+    for (int i = 0; i < W; ++i)
+    {
+        for (int j = 0; j < H; ++j)
+        {
+            for (int c = 0; c < Img.channels; ++c)
+            {
+                croppedImage(i, j, c) = Img(START_X + i, START_Y + j, c);
+            }
+        }
+    }
+    Img = croppedImage;
+}
+
+// ==================== Filter 12: Blur Images ====================
+void blurImages(Image &img)
+{
+
+    Image newImg = img;
+    Image tempImg = img;
+    int r;
+    string blurLevel;
+
+    while (true)
+    {
+
+        cout << "Choose the level of the blur: \n(light - medium - strong) : ";
+        cin >> blurLevel;
+        if (blurLevel == "light")
+        {
+            r = 5;
+            break;
+        }
+        else if (blurLevel == "medium")
+        {
+            r = 10;
+            break;
+        }
+        else if (blurLevel == "strong")
+        {
+            r = 15;
+            break;
+        }
+        else
+        {
+            cout << "invalid answer, try again. " << endl;
+        }
+    }
+
+    cout << "processing.." << endl;
+
+    for (int i = 0; i < img.width; i++)
+    {
+        for (int j = 0; j < img.height; j++)
+        {
+
+            int sumR = 0;
+            int sumG = 0;
+            int sumB = 0;
+            int count = 0;
+
+            for (int x = (i - r); x <= (i + r); x++)
+            {
+                if (x < 0 || x >= img.width)
+                    continue;
+                else
+                {
+                    sumR += img.getPixel(x, j, 0);
+                    sumG += img.getPixel(x, j, 1);
+                    sumB += img.getPixel(x, j, 2);
+                    count++;
+                }
+            }
+
+            tempImg.setPixel(i, j, 0, sumR / count);
+            tempImg.setPixel(i, j, 1, sumG / count);
+            tempImg.setPixel(i, j, 2, sumB / count);
+        }
+    }
+
+    for (int i = 0; i < tempImg.width; i++)
+    {
+        for (int j = 0; j < tempImg.height; j++)
+        {
+
+            int sumR = 0;
+            int sumG = 0;
+            int sumB = 0;
+            int count = 0;
+
+            for (int y = (j - r); y <= (j + r); y++)
+            {
+                if (y < 0 || y >= tempImg.height)
+                    continue;
+                else
+                {
+                    sumR += tempImg.getPixel(i, y, 0);
+                    sumG += tempImg.getPixel(i, y, 1);
+                    sumB += tempImg.getPixel(i, y, 2);
+                    count++;
+                }
+            }
+            newImg.setPixel(i, j, 0, sumR / count);
+            newImg.setPixel(i, j, 1, sumG / count);
+            newImg.setPixel(i, j, 2, sumB / count);
+        }
+    }
+
+    img = newImg;
 }
 
 // ==================== Filter 13: Natural Sunlight Effect ====================
-void applySunlight(Image& image)
+void applySunlight(Image &image)
 {
     for (int x = 0; x < image.width; ++x)
     {
@@ -522,7 +612,7 @@ void applySunlight(Image& image)
 }
 
 // ==================== Filter 14: TV Screen Effect ====================
-void applyTVEffect(Image& image)
+void applyTVEffect(Image &image)
 {
     for (int y = 0; y < image.height; ++y)
     {
@@ -540,19 +630,41 @@ void applyTVEffect(Image& image)
 }
 
 // ==================== filter 15 ====================
- void arg (Image &Img2){
-        for (int i = 0; i < Img2.width;++i) {
-        for (int j = 0; j < Img2.height; ++j){
+void arg(Image &Img2)
+{
+    for (int i = 0; i < Img2.width; ++i)
+    {
+        for (int j = 0; j < Img2.height; ++j)
+        {
 
-            Img2(i, j, 0)=min(255, (int)(Img2(i, j, 0)*1.5));
-            Img2(i, j, 1)=min(255, (int)(Img2(i, j, 1)*0.5));
-            Img2(i, j, 2)=min(255, (int)(Img2(i, j, 2)*1.5));
-        }}}
+            Img2(i, j, 0) = min(255, (int)(Img2(i, j, 0) * 1.5));
+            Img2(i, j, 1) = min(255, (int)(Img2(i, j, 1) * 0.5));
+            Img2(i, j, 2) = min(255, (int)(Img2(i, j, 2) * 1.5));
+        }
+    }
+}
 
+// ==================== Filter 16: Infrared Effect ====================
+void InfraredFilter(Image &img)
+{
 
+    for (int i = 0; i < img.width; i++)
+    {
+        for (int j = 0; j < img.height; j++)
+        {
 
+            int redPixel = img.getPixel(i, j, 0);
+            int greenPixel = img.getPixel(i, j, 1);
+            int bluePixel = img.getPixel(i, j, 2);
 
+            int avg = (redPixel + greenPixel + bluePixel) / 3;
 
+            img.setPixel(i, j, 0, 255);
+            img.setPixel(i, j, 1, avg);
+            img.setPixel(i, j, 2, avg);
+        }
+    }
+}
 
 // ==================== Main ====================
 int main()
@@ -561,24 +673,26 @@ int main()
     string filename;
     bool imageHasUnsavedChanges = false;
 
-    while(true) {
+    while (true)
+    {
 
         cout << "Enter image filename: ";
         cin >> filename;
 
-        if (img.loadNewImage(filename)) {
-            cout << "Image loaded successfully!"<<endl;
+        if (img.loadNewImage(filename))
+        {
+            cout << "Image loaded successfully!" << endl;
             break;
-            }
-            else {
-                cout << "Error: Could not open image, please check the name and try again.\n";
-            }
-        
+        }
+        else
+        {
+            cout << "Error: Could not open image, please check the name and try again.\n";
+        }
     }
 
-    while(true) {
+    while (true)
+    {
 
-        
         cout << "\nMenu:\n";
         cout << "1. Load New Image\n";
         cout << "2. Grayscale Conversion\n";
@@ -589,14 +703,16 @@ int main()
         cout << "7. Rotate Image\n";
         cout << "8. Darken / Lighten Image\n";
         cout << "9. Resizing Images\n";
-        cout << "12. Detect Image Edges\n";
-        cout << "13. TV Screen Effect\n";
-        cout << "14. Crop Image\n";
-        cout << "15. Merge Images\n";
-        cout << "16. Sunlight Correction\n";
-        cout << "18.purple filter\n";
-        cout << "10. Save the Image\n";
-        cout << "11. Exit\n";
+        cout << "10. Merge Images\n";
+        cout << "11. Detect Image Edges\n";
+        cout << "12. Crop Image\n";
+        cout << "13. Blur Images\n";
+        cout << "14. Sunlight Correction\n";
+        cout << "15. TV Screen Effect\n";
+        cout << "16. purple filter\n";
+        cout << "17. Infrared Effect\n";
+        cout << "18. Save the Image\n";
+        cout << "19. Exit\n";
         cout << "Enter choice: ";
 
         int choice;
@@ -604,222 +720,234 @@ int main()
 
         switch (choice)
         {
-            case 1:
-            { 
-                if (imageHasUnsavedChanges) {
-                    char answer;
-                    cout << "You have unsaved changes. Save now? (y/n): ";
-                    cin >> answer;
-                    if (answer == 'Y' || answer == 'y') {
-                        string outputName;
-
-                        cout << "Enter output image filename: ";
-                        cin >> outputName;
-                        img.saveImage(outputName);
-
-                        cout << "Saved successfully!\n";
-
-                        imageHasUnsavedChanges = false;
-                    }
-
-                }
-                while(true) {
-
-                
-                    cout << "Enter image filename: ";
-                    cin >> filename;
-
-                    if (img.loadNewImage(filename)) {
-                        cout<<"Image loaded successfully!"<<endl;
-                        break;
-                    }
-                    else {
-                        cout<<"Error: Could not open image, please check the name and try again.\n";
-                        
-                    }
-                }
-
-                break;
-            }
-
-            case 2:
-                applyGrayscale(img);
-                imageHasUnsavedChanges = true;
-                break;
-
-            case 3:
-                applyBlackAndWhite(img);
-                imageHasUnsavedChanges = true;
-                break;
-
-            case 4:
-                invertImage(img);
-                imageHasUnsavedChanges = true;
-                break;
-
-            case 5:
-                applyFrameFilter(img);
-                imageHasUnsavedChanges = true;
-                break;
-
-            case 6:
+        case 1:
+        {
+            if (imageHasUnsavedChanges)
             {
-                int type;
-
-                cout << "1. Horizontal Flip\n";
-                cout << "2. Vertical Flip\n";
-                cout << "Choose flip type: ";
-                cin >> type;
-
-                if (type == 1 || type == 2)
+                char answer;
+                cout << "You have unsaved changes. Save now? (y/n): ";
+                cin >> answer;
+                if (answer == 'Y' || answer == 'y')
                 {
-                    flipImage(img, type);
+                    string outputName;
+
+                    cout << "Enter output image filename: ";
+                    cin >> outputName;
+                    img.saveImage(outputName);
+
+                    cout << "Saved successfully!\n";
+
+                    imageHasUnsavedChanges = false;
+                }
+            }
+            while (true)
+            {
+
+                cout << "Enter image filename: ";
+                cin >> filename;
+
+                if (img.loadNewImage(filename))
+                {
+                    cout << "Image loaded successfully!" << endl;
+                    break;
                 }
                 else
                 {
-                    cout << "Invalid flip type!\n";
-                    break;
+                    cout << "Error: Could not open image, please check the name and try again.\n";
                 }
-                imageHasUnsavedChanges = true;
-                break;
-
             }
 
-            case 7:
+            break;
+        }
+
+        case 2:
+            applyGrayscale(img);
+            imageHasUnsavedChanges = true;
+            break;
+
+        case 3:
+            applyBlackAndWhite(img);
+            imageHasUnsavedChanges = true;
+            break;
+
+        case 4:
+            invertImage(img);
+            imageHasUnsavedChanges = true;
+            break;
+
+        case 5:
+            applyFrameFilter(img);
+            imageHasUnsavedChanges = true;
+            break;
+
+        case 6:
+        {
+            int type;
+
+            cout << "1. Horizontal Flip\n";
+            cout << "2. Vertical Flip\n";
+            cout << "Choose flip type: ";
+            cin >> type;
+
+            if (type == 1 || type == 2)
             {
-                int degree;
-
-                cout << "Enter rotation degree (90, 180, or 270): ";
-                cin >> degree;
-
-                if (degree == 90 || degree == 180 || degree == 270)
-                {
-                    img = rotateImage(img, degree);
-                }
-                else
-                {
-                    cout << "Invalid rotation degree!\n";
-                    break;
-                }
-                imageHasUnsavedChanges = true;
-                break;
-
+                flipImage(img, type);
             }
-
-            case 8:
+            else
             {
-                cout << "Do you want to (1) Lighten or (2) Darken? ";
-
-                int subChoice;
-                cin >> subChoice;
-
-                darkandlight(img, (subChoice == 1));
-                imageHasUnsavedChanges = true;
+                cout << "Invalid flip type!\n";
                 break;
-
             }
-            case 9:
-             resizeFilter(img);
-             imageHasUnsavedChanges = true;
-             break;
+            imageHasUnsavedChanges = true;
+            break;
+        }
 
-            case 13:
-             applyTVEffect(img);
-             imageHasUnsavedChanges = true;
-             break;
+        case 7:
+        {
+            int degree;
 
-            case 12:
-              detectEdges(img);
-              imageHasUnsavedChanges = true;
-              break; 
+            cout << "Enter rotation degree (90, 180, or 270): ";
+            cin >> degree;
 
-            case 10:
-           {
-           string outputName;
-   
-             cout << "Enter output image filename: ";
+            if (degree == 90 || degree == 180 || degree == 270)
+            {
+                img = rotateImage(img, degree);
+            }
+            else
+            {
+                cout << "Invalid rotation degree!\n";
+                break;
+            }
+            imageHasUnsavedChanges = true;
+            break;
+        }
+
+        case 8:
+        {
+            cout << "Do you want to (1) Lighten or (2) Darken? ";
+
+            int subChoice;
+            cin >> subChoice;
+
+            darkandlight(img, (subChoice == 1));
+            imageHasUnsavedChanges = true;
+            break;
+        }
+        case 9:
+            resizeFilter(img);
+            imageHasUnsavedChanges = true;
+            break;
+        
+        case 10:
+        {
+            Image secondImage;
+            string secondFilename;
+            int mode;
+
+            cout << "Enter second image filename: ";
+            cin >> secondFilename;
+
+            secondImage = Image(secondFilename);
+
+            cout << "Choose merge mode (1 or 2): ";
+            cin >> mode;
+
+            if (mode == 1 || mode == 2)
+            {
+                img = mergeImages(img, secondImage, mode);
+                imageHasUnsavedChanges = true;
+            }
+            else
+            {
+                cout << "Invalid merge mode!\n";
+            }
+
+            break;
+        }
+
+        case 11:
+            detectEdges(img);
+            imageHasUnsavedChanges = true;
+            break;
+
+        case 12:
+        {
+            cropImage(img);
+            imageHasUnsavedChanges = true;
+            break;
+        }
+        
+        case 13:
+            blurImages(img);
+            imageHasUnsavedChanges = true;
+            break;
+
+        case 14:
+        {
+            applySunlight(img);
+            imageHasUnsavedChanges = true;
+            break;
+        }
+
+        case 15:
+            applyTVEffect(img);
+            imageHasUnsavedChanges = true;
+            break;
+
+        case 16:
+        {
+
+            arg(img);
+            imageHasUnsavedChanges = true;
+            break;
+        }
+
+        case 17:
+            InfraredFilter(img);
+            imageHasUnsavedChanges = true;
+            break;
+
+        case 18:
+        {
+            string outputName;
+
+            cout << "Enter output image filename: ";
             cin >> outputName;
             img.saveImage(outputName);
- 
-           cout << "Saved successfully!\n";
-           imageHasUnsavedChanges = false;
-           break;
-      }
 
-            case 11:
+            cout << "Saved successfully!\n";
+            imageHasUnsavedChanges = false;
+            break;
+        }
+
+        case 19:
+        {
+            if (imageHasUnsavedChanges)
             {
-                if (imageHasUnsavedChanges) {
-                    char answer;
-                    cout << "You have unsaved changes. Save now? (y/n): ";
-                    cin >> answer;
-                    if (answer == 'Y' || answer == 'y') {
-                        string outputName;
+                char answer;
+                cout << "You have unsaved changes. Save now? (y/n): ";
+                cin >> answer;
+                if (answer == 'Y' || answer == 'y')
+                {
+                    string outputName;
 
-                        cout << "Enter output image filename: ";
-                        cin >> outputName;
-                        img.saveImage(outputName);
+                    cout << "Enter output image filename: ";
+                    cin >> outputName;
+                    img.saveImage(outputName);
 
-                        cout << "Saved successfully!\n";
-                        imageHasUnsavedChanges = false;
-                       
-                    }  
+                    cout << "Saved successfully!\n";
+                    imageHasUnsavedChanges = false;
                 }
-
-                return 0;
             }
-            
-             case 14:
-             {
-                cropImage(img);
-                imageHasUnsavedChanges = true;
-                break;}
-            case 15:
-{
-    Image secondImage;
-    string secondFilename;
-    int mode;
 
-    cout << "Enter second image filename: ";
-    cin >> secondFilename;
+            return 0;
+        }
 
-    secondImage = Image(secondFilename);
-
-    cout << "Choose merge mode (1 or 2): ";
-    cin >> mode;
-
-    if (mode == 1 || mode == 2)
-    {
-        img = mergeImages(img, secondImage, mode);
-        imageHasUnsavedChanges = true;
-    }
-    else
-    {
-        cout << "Invalid merge mode!\n";
-    }
-
-    break;
-}
-            case 16:
-{
-    applySunlight(img);
-    imageHasUnsavedChanges = true;
-    break;
-}
-            
-
-            case 18:{
-                
-                arg(img);
-                imageHasUnsavedChanges = true;
-                break;
-            }
-            default:
-                cout << "Invalid choice!\n";
-                break;
-        
+        default:
+            cout << "Invalid choice!\n";
+            break;
         }
     }
-   
 
     return 0;
 }

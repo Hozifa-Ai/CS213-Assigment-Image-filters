@@ -1,3 +1,17 @@
+//====================================================================================
+//======================================Part 2========================================
+//Omar Ashraf Sayed Mohammed : 20250421 |||| filter: 1, 5, 9, 13
+//Mahmoud Mohamed Ramadan Mahmoud : 20250613  ||| filter: 2, 6, 10, 14
+//Hozifa Ali Mohamed Elfeky : 20250839 |||| filter: 3, 7, 11, 15
+//Ahmed Talaat Mahmoud Salem : 20251018 |||| filter: 4, 8, 12, 16
+//All Team Members Worked on The Menu
+//section: S9
+//Video Link: https://drive.google.com/file/d/1OGJ6a1R9SQp3Kuc9r-Qp_7a9pVyQyHwD/view?usp=sharing
+//Document Link: https://drive.google.com/file/d/1VJiRw5GY3MMhJmP5_CehH8Ywl4_lbxTS/view?usp=sharing
+//Repo Link: https://github.com/Hozifa-Ai/CS213-Assigment-Image-filters
+//===================================================================================
+//===================================================================================
+
 #include <iostream>
 #include <string>
 #include <algorithm>
